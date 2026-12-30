@@ -162,7 +162,7 @@ export function ContactForm() {
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
-            placeholder="e.g., Nadia Islam"
+            placeholder="Your full name"
             className="w-full border border-stone bg-paper-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/65"
           />
           {fieldErrors.name && (
@@ -189,7 +189,7 @@ export function ContactForm() {
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
-            placeholder="you@example.com"
+            placeholder="name@domain.com"
             className="w-full border border-stone bg-paper-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/65"
           />
           {fieldErrors.email && (

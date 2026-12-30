@@ -1,8 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/profile-data";
 
-export function Footer() {
+interface FooterProps {
+  hasVideoResume?: boolean;
+}
+
+export function Footer({ hasVideoResume = false }: FooterProps) {
   return (
     <footer className="border-t border-ink/20 bg-paper-alt text-ink">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -17,8 +21,7 @@ export function Footer() {
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-ink-muted">
               {PROFILE.academicRole} at {PROFILE.university}, {PROFILE.location}.
-              Focused on full-stack TypeScript web applications, REST APIs, and
-              PostgreSQL data architecture.
+              {` ${PROFILE.professionalSummary}.`}
             </p>
           </div>
 
@@ -61,14 +64,16 @@ export function Footer() {
                   Engineering Notes
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/video-resume"
-                  className="hover:text-moss hover:underline"
-                >
-                  Video Resume
-                </Link>
-              </li>
+              {hasVideoResume && (
+                <li>
+                  <Link
+                    href="/video-resume"
+                    className="hover:text-moss hover:underline"
+                  >
+                    Video Resume
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/contact" className="hover:text-moss hover:underline">
                   Contact
@@ -77,7 +82,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* External profiles */}
+          {/* Verified links */}
           <div className="space-y-3 md:col-span-3">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               VERIFIED LINKS
@@ -90,7 +95,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-moss hover:underline"
                 >
-                  <span>GitHub (@rajib-hossen-360)</span>
+                  <span>GitHub (@{PROFILE.githubHandle})</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>
@@ -101,20 +106,29 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-moss hover:underline"
                 >
-                  <span>LinkedIn</span>
+                  <span>LinkedIn ({PROFILE.linkedinHandle})</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>
-              <li className="pt-1 font-mono text-xs text-ink-muted">
-                Email: {PROFILE.placeholders.email}
+              <li className="pt-1">
+                <a
+                  href={PROFILE.emailHref}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-ink hover:text-moss hover:underline"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-moss" aria-hidden="true" />
+                  <span className="break-all">{PROFILE.email}</span>
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col gap-2 pt-6 font-mono text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Rajib Hossen. Built with Next.js, Express, Prisma & PostgreSQL.</p>
-          <p>Editorial Engineering Journal System · Dhaka, Bangladesh</p>
+          <p>
+            © {new Date().getFullYear()} {PROFILE.name}. Built with Next.js,
+            Express, Prisma & PostgreSQL.
+          </p>
+          <p>Editorial Engineering Journal · {PROFILE.location}</p>
         </div>
       </div>
     </footer>

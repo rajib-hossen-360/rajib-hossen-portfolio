@@ -169,7 +169,7 @@ const PROJECTS_DATA = [
       "Interactive Quick View modal, slide-over Shopping Cart with quantity/subtotal state, and Wishlist drawer with move-to-cart",
       "Quick PC Builder tool allowing CPU and GPU selection with estimated BDT total and direct add-to-cart",
       "AC BTU Calculator calculating recommended cooling tonnage (1.0 / 1.5 / 2.0 Ton) and BTU from room square footage",
-      "Clean isolation of demo outlet and contact placeholders inside lib/store-data.ts",
+      "Clean isolation of sample store contact and outlet fixtures inside lib/store-data.ts",
     ],
     technicalDecisions: [
       "Derived filtered product lists and search results with React useMemo to keep rapid category switching and keystroke filtering smooth.",
@@ -177,7 +177,7 @@ const PROJECTS_DATA = [
     ],
     challenges: [
       "Coordinating overlapping UI overlays (search dropdown, mobile drawer, quick view, cart, wishlist, and utility tools): Handled through explicit state transitions and click-outside backdrop handlers.",
-      "Communicating demo boundaries clearly: Separated DUMMY_CONTACT constants and labeled checkout as a non-transactional demo flow.",
+      "Communicating demo boundaries clearly: Separated sample outlet constants and labeled checkout as a non-transactional preview flow.",
     ],
     futureImprovements: [
       "Back the product catalog, user accounts, and order checkout with a PostgreSQL + Express API",
@@ -261,7 +261,7 @@ const BLOGS_DATA = [
 
 Early on, I spent time experimenting with page structure, forms, and simple styling. Whenever a layout broke or an alignment looked wrong, fixing it forced me to slow down and figure out why the browser behaved the way it did. That curiosity eventually carried me into JavaScript, where static pages stopped being just documents and started responding to user input.
 
-[Placeholder: Add a short personal note here about the specific moment, course, or year when you decided to pursue Computer Science and Engineering seriously.]
+As I wrote more pages and small UI exercises, keeping track of styling rules and repeated markup pushed me to study JavaScript and structured software engineering more seriously. Entering the Computer Science and Engineering undergraduate program at Bangladesh University gave me a clearer path to connect browser development with core programming concepts.
 
 Studying Computer Science and Engineering at Bangladesh University in Dhaka gave that early curiosity a broader foundation. Coursework around programming fundamentals, data structures, and database concepts helped me connect the dots between what happens in a browser interface and how data is structured underneath. At the same time, building practical projects outside class taught me lessons that reading slides alone never could: naming files thoughtfully, debugging state mismatches, and reading documentation carefully instead of guessing.
 
@@ -288,7 +288,7 @@ Building the ticket booking flow in EventHive made that concrete. A naive check 
 
 That mindset carried directly into the Student Management System project for Bright Future Coaching Center. Moving from a single-tenant API to an 18-model multi-tenant platform with six roles—ranging from platform super admin down to teachers, students, and guardians—required thinking carefully about authorization boundaries, append-only fee payment ledgers, and Next.js SSR behavior. Even small details, like reading a locale cookie on the server so Bengali mode renders without flashing English first, reminded me how tightly frontend UX and backend architecture depend on each other.
 
-[Placeholder: Add a short reflection on what backend or infrastructure topic you are excited to explore next after graduation or upcoming semester projects.]
+Looking ahead, my priority is strengthening backend reliability and full-stack testing practices across projects like EventHive API and Student Management System—writing thorough Vitest and Supertest suites, improving PostgreSQL query structure with both pg Pool and Prisma, and deploying predictable production services.
 
 Full-stack engineering did not replace my interest in UI craft; it made my frontend work more grounded. Knowing how requests are validated, rate-limited, queried, and persisted in PostgreSQL helps me design cleaner contracts on both sides of the wire.`,
   },

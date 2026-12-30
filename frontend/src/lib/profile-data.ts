@@ -1,26 +1,22 @@
 export const PROFILE = {
   name: "Rajib Hossen",
+  initials: "RH",
   role: "Full-Stack Developer",
   academicRole: "Computer Science and Engineering Undergraduate",
+  department: "Computer Science and Engineering",
+  academicStatus: "Undergraduate",
   university: "Bangladesh University",
   location: "Dhaka, Bangladesh",
+  email: "rajibhossen2k24@gmail.com",
+  emailHref: "mailto:rajibhossen2k24@gmail.com",
+  professionalSummary:
+    "CSE Undergraduate | Full-Stack Developer | React, Next.js, TypeScript, Node.js & PostgreSQL",
   shortIntro:
     "CSE undergraduate at Bangladesh University building type-safe React and Next.js interfaces backed by Express REST APIs and relational PostgreSQL databases.",
   githubUrl: "https://github.com/rajib-hossen-360",
-  linkedinUrl: "https://linkedin.com/in/rajib-hossen",
-  placeholders: {
-    email: "your-verified-email@example.com [Placeholder — update before submission]",
-    phone: "+880 1XXX-XXXXXX [Placeholder — update before submission]",
-    bscDates: "[Placeholder: e.g., 2023 – Present]",
-    cgpa: "[Placeholder: Current CGPA / Expected Graduation]",
-    previousEducation: "[Placeholder: Higher Secondary (HSC) Institution & Year]",
-    teachingOrOtherExperience:
-      "[Placeholder: Add private tutoring, club volunteering, or other non-technical experience with verified dates if applicable]",
-    profilePhotoPath: "frontend/public/images/rajib-profile.jpg",
-    resumePdfPath: "frontend/public/resume/Rajib-Hossen-Resume.pdf",
-    videoResumePath: "frontend/public/video/rajib-video-resume.mp4",
-    videoPosterPath: "frontend/public/video/video-resume-poster.svg",
-  },
+  githubHandle: "rajib-hossen-360",
+  linkedinUrl: "https://www.linkedin.com/in/rajib-hossen",
+  linkedinHandle: "rajib-hossen",
   coreTechnologies: [
     "React",
     "Next.js",
@@ -64,28 +60,32 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "React",
         roleInStack: "Primary UI Library",
-        usageContext: "Reusable hooks, controlled modals/drawers, and multi-route client applications.",
+        usageContext:
+          "Reusable hooks, controlled modals/drawers, and multi-route client applications.",
         projects: ["Student Management System", "Frametech", "Hero IO"],
         layer: "frontend",
       },
       {
         name: "Next.js (App Router)",
         roleInStack: "Full-Stack React Framework",
-        usageContext: "Server & client component boundaries, dynamic [slug] routes, SSR metadata, and cookie-backed i18n.",
+        usageContext:
+          "Server & client component boundaries, dynamic [slug] routes, SSR metadata, and cookie-backed i18n.",
         projects: ["Student Management System", "Frametech"],
         layer: "frontend",
       },
       {
         name: "Tailwind CSS",
         roleInStack: "Design Token & Layout Engine",
-        usageContext: "Responsive grid systems, editorial typography tokens, and accessible utility styling.",
+        usageContext:
+          "Responsive grid systems, editorial typography tokens, and accessible utility styling.",
         projects: ["Student Management System", "Frametech", "Hero IO"],
         layer: "frontend",
       },
       {
         name: "Recharts & Radix UI",
         roleInStack: "Data Visualization & Primitives",
-        usageContext: "Interactive rating breakdown charts, revenue/attendance dashboards, and accessible overlays.",
+        usageContext:
+          "Interactive rating breakdown charts, revenue/attendance dashboards, and accessible overlays.",
         projects: ["Student Management System", "Frametech", "Hero IO"],
         layer: "frontend",
       },
@@ -101,28 +101,32 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Node.js",
         roleInStack: "Server Runtime",
-        usageContext: "TypeScript API servers, graceful shutdown handling, and CLI database scripts.",
+        usageContext:
+          "TypeScript API servers, graceful shutdown handling, and CLI database scripts.",
         projects: ["EventHive API", "Student Management System"],
         layer: "backend",
       },
       {
         name: "Express.js",
         roleInStack: "HTTP Routing & Middleware",
-        usageContext: "Modular route/controller/service layers, Helmet security headers, CORS policies, and rate limiting.",
+        usageContext:
+          "Modular route/controller/service layers, Helmet security headers, CORS policies, and rate limiting.",
         projects: ["EventHive API", "Student Management System"],
         layer: "backend",
       },
       {
         name: "Zod",
         roleInStack: "Runtime Schema Validation",
-        usageContext: "Validating request body, route params, query strings, and environment variables at boundaries.",
+        usageContext:
+          "Validating request body, route params, query strings, and environment variables at boundaries.",
         projects: ["EventHive API", "Student Management System"],
         layer: "backend",
       },
       {
         name: "JWT & bcrypt",
         roleInStack: "Authentication & RBAC",
-        usageContext: "Stateless token verification, salted password hashing, and multi-role route authorization.",
+        usageContext:
+          "Stateless token verification, salted password hashing, and multi-role route authorization.",
         projects: ["EventHive API", "Student Management System"],
         layer: "backend",
       },
@@ -138,29 +142,33 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "PostgreSQL (Neon)",
         roleInStack: "Primary Relational Engine",
-        usageContext: "CHECK/FK constraints, SELECT ... FOR UPDATE row locking, composite keys, and pooled Neon endpoints.",
+        usageContext:
+          "CHECK/FK constraints, SELECT ... FOR UPDATE row locking, composite keys, and pooled Neon endpoints.",
         projects: ["EventHive API", "Student Management System"],
         layer: "database",
       },
       {
         name: "Prisma ORM",
         roleInStack: "Type-Safe Schema & Migrations",
-        usageContext: "Prisma 7 schema modeling, @prisma/adapter-pg setup, versioned migrations, and seed scripts.",
+        usageContext:
+          "Prisma 7 schema modeling, @prisma/adapter-pg setup, versioned migrations, and seed scripts.",
         projects: ["Student Management System"],
         layer: "database",
       },
       {
         name: "Native pg Pool (SQL)",
         roleInStack: "Parameterized SQL Driver",
-        usageContext: "Explicit BEGIN/COMMIT/ROLLBACK transaction blocks and parameterized $1/$2 queries without ORM overhead.",
+        usageContext:
+          "Explicit BEGIN/COMMIT/ROLLBACK transaction blocks and parameterized $1/$2 queries without ORM overhead.",
         projects: ["EventHive API"],
         layer: "database",
       },
       {
         name: "MySQL",
         roleInStack: "Relational SQL Foundation",
-        usageContext: "Relational table design, joins, normalization, and SQL query coursework and practice.",
-        projects: ["Academic & SQL Practice"],
+        usageContext:
+          "Relational table design, joins, normalization, and SQL query coursework and practice.",
+        projects: ["Coursework & SQL Practice"],
         layer: "database",
       },
     ],
@@ -175,21 +183,24 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "TypeScript",
         roleInStack: "Primary Application Language",
-        usageContext: "Strict-mode APIs, Express request augmentation, shared domain interfaces, and React components.",
+        usageContext:
+          "Strict-mode APIs, Express request augmentation, shared domain interfaces, and React components.",
         projects: ["EventHive API", "Student Management System", "Frametech"],
         layer: "language",
       },
       {
         name: "JavaScript (ES2022+)",
         roleInStack: "Core Web Language",
-        usageContext: "React client applications, async workflows, browser storage helpers, and Vite builds.",
-        projects: ["Hero IO", "Early Web Projects"],
+        usageContext:
+          "React client applications, async workflows, browser storage helpers, and Vite builds.",
+        projects: ["Hero IO", "Frontend Web Projects"],
         layer: "language",
       },
       {
         name: "SQL",
         roleInStack: "Declarative Data Language",
-        usageContext: "DDL constraints, analytical joins, aggregations, triggers, and transaction-safe updates.",
+        usageContext:
+          "DDL constraints, analytical joins, aggregations, triggers, and transaction-safe updates.",
         projects: ["EventHive API", "Student Management System"],
         layer: "language",
       },
@@ -205,28 +216,42 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Git & GitHub",
         roleInStack: "Version Control & Collaboration",
-        usageContext: "Feature branching, structured documentation, and repository maintenance across 30+ public repos.",
-        projects: ["EventHive API", "Student Management System", "Frametech", "Hero IO"],
+        usageContext:
+          "Feature branching, structured documentation, and repository maintenance across personal and academic projects.",
+        projects: [
+          "EventHive API",
+          "Student Management System",
+          "Frametech",
+          "Hero IO",
+        ],
         layer: "tooling",
       },
       {
         name: "Vitest & Supertest",
         roleInStack: "Automated Testing",
-        usageContext: "End-to-end HTTP endpoint integration tests covering RBAC, validation errors, and persistence.",
+        usageContext:
+          "End-to-end HTTP endpoint integration tests covering RBAC, validation errors, and persistence.",
         projects: ["EventHive API", "Student Management System"],
         layer: "tooling",
       },
       {
         name: "Vercel & Render",
         roleInStack: "Production Hosting",
-        usageContext: "Deploying Next.js frontends on Vercel and Node.js/Express backend services on Render.",
-        projects: ["EventHive API", "Student Management System", "Frametech", "Hero IO"],
+        usageContext:
+          "Deploying Next.js frontends on Vercel and Node.js/Express backend services on Render.",
+        projects: [
+          "EventHive API",
+          "Student Management System",
+          "Frametech",
+          "Hero IO",
+        ],
         layer: "tooling",
       },
       {
         name: "Vite & ESLint",
         roleInStack: "Build & Code Quality",
-        usageContext: "Fast SPA bundling, TypeScript type checking, and static lint checks before builds.",
+        usageContext:
+          "Fast SPA bundling, TypeScript type checking, and static lint checks before builds.",
         projects: ["Hero IO", "Student Management System"],
         layer: "tooling",
       },

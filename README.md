@@ -23,13 +23,14 @@ rajib-portfolio/
 │   └── prisma.config.ts
 ├── frontend/                 # Next.js 15 App Router + TypeScript + Tailwind CSS v4
 │   ├── public/
+│   │   ├── images/           # Profile portrait (rajib-profile.jpg)
 │   │   ├── projects/         # Architectural schematic cover SVGs
 │   │   ├── blog/             # Journal cover SVGs
-│   │   └── video/            # Video resume poster placeholder & MP4 drop-in location
+│   │   └── video/            # Video resume poster & optional MP4 location
 │   ├── src/
 │   │   ├── app/              # /, /about, /skills, /projects, /projects/[slug], /blog, /blog/[slug], /engineering-notes, /video-resume, /contact
 │   │   ├── components/       # Navbar, Footer, ProjectCard, SkillsArchitectureMap, ContactForm, ResumeControls, VideoResumePlayer
-│   │   ├── lib/              # API client, profile constants, local asset detector
+│   │   ├── lib/              # API client, centralized PROFILE constants, local asset detector
 │   │   └── types/            # Shared TypeScript models
 │   └── .env.example
 └── render.yaml               # Render deployment blueprint for backend
@@ -41,16 +42,16 @@ rajib-portfolio/
 
 | Route | Description | Data Source |
 | :--- | :--- | :--- |
-| `/` | Masthead hero, portrait placeholder, resume controls, featured projects, about/skills previews, journal/notes preview, contact CTA | PostgreSQL via API |
-| `/about` | Detailed biography, programming journey, transition to full-stack, Bangladesh University CSE education, experience placeholders | Static verified profile + placeholders |
-| `/skills` | Interactive 5-layer system capability map across Frontend, Backend, Database, Languages, and Tools (no fake percentage bars) | Structured verified stack |
+| `/` | Hero masthead, authentic portrait, profile summary controls, featured projects, about/skills previews, journal/notes preview, contact CTA | PostgreSQL via API + `PROFILE` |
+| `/about` | Biography, programming journey, transition to full-stack, Bangladesh University CSE undergraduate details, direct contact | Verified `PROFILE` data |
+| `/skills` | Interactive 5-layer system capability map across Frontend, Backend, Database, Languages, and Tools (no percentage bars) | Structured verified stack |
 | `/projects` | Filterable and searchable archive of all portfolio projects | PostgreSQL (`GET /api/projects`) |
 | `/projects/[slug]` | Dynamic case study page with overview, purpose, contribution, features, decisions, verified challenges, improvements, and linked notes | PostgreSQL (`GET /api/projects/:slug`) |
 | `/blog` | Personal journal articles with cover graphics, reading time, and topic tags | PostgreSQL (`GET /api/blogs`) |
 | `/blog/[slug]` | Dynamic article reader with clean editorial typography | PostgreSQL (`GET /api/blogs/:slug`) |
 | `/engineering-notes` | Journal/logbook of technical decisions and lessons linked to real projects | PostgreSQL (`GET /api/notes`) |
-| `/video-resume` | Responsive 16:9 video resume slot with poster placeholder and placement instructions | Local asset check (`public/video/`) |
-| `/contact` | Validated contact form saving messages to PostgreSQL + verified GitHub/LinkedIn links | PostgreSQL (`POST /api/contact`) |
+| `/video-resume` | Responsive 16:9 video resume route (hidden from navigation until `public/video/rajib-video-resume.mp4` is added) | Local asset check (`public/video/`) |
+| `/contact` | Validated contact form saving messages to PostgreSQL + verified email (`mailto:`), GitHub, and LinkedIn links | PostgreSQL (`POST /api/contact`) |
 
 ---
 
@@ -87,7 +88,7 @@ Update `backend/.env` with your PostgreSQL connection strings (`DATABASE_URL` an
 
 ```bash
 npm install
-npx prisma migrate dev
+npx prisma migrate deploy
 npx prisma db seed
 npm run dev
 ```
@@ -165,11 +166,7 @@ npm run build
 
 ---
 
-## Personal Placeholders to Replace Before Submission
+## Optional Local Media Upgrades
 
-1. **Profile Portrait:** Add an authentic headshot at `frontend/public/images/rajib-profile.jpg` (4:5 aspect ratio recommended).
-2. **Resume PDF:** Add your final resume PDF at `frontend/public/resume/Rajib-Hossen-Resume.pdf`.
-3. **Video Resume:** Add your recorded MP4 file at `frontend/public/video/rajib-video-resume.mp4` (and optionally replace `frontend/public/video/video-resume-poster.svg`).
-4. **Public Contact Details:** Update `PROFILE.placeholders.email` and `PROFILE.placeholders.phone` in `frontend/src/lib/profile-data.ts`.
-5. **Education & Non-Technical Experience:** Update `bscDates`, `cgpa`, `previousEducation`, and `teachingOrOtherExperience` in `frontend/src/lib/profile-data.ts`.
-6. **Blog Optional Personal Notes:** Replace the `[Placeholder: ...]` markers inside `backend/prisma/seed.ts` (and re-run `npx prisma db seed`) if you wish to add specific personal dates or milestones.
+- **Developer Resume PDF:** When ready, add a software developer resume PDF at `frontend/public/resume/Rajib-Hossen-Resume.pdf` to activate direct **View Resume** and **Download Resume** buttons automatically.
+- **Video Resume:** When ready, add a recorded MP4 file at `frontend/public/video/rajib-video-resume.mp4` to automatically re-enable the **Video CV** navigation link, sitemap entry, and `<video>` player.

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Layers, Terminal } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FolderGit2,
+  GraduationCap,
+  Layers,
+  Mail,
+  Terminal,
+} from "lucide-react";
 import { PortraitSlot } from "@/components/PortraitSlot";
 import { ResumeControls } from "@/components/ResumeControls";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -9,8 +17,7 @@ import { PROFILE } from "@/lib/profile-data";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Background, programming journey, transition from frontend to full-stack engineering, and Computer Science education of Rajib Hossen at Bangladesh University.",
+  description: `Background, programming journey, transition from frontend to full-stack engineering, and ${PROFILE.department} education of ${PROFILE.name} at ${PROFILE.university}.`,
 };
 
 export default function AboutPage() {
@@ -21,16 +28,16 @@ export default function AboutPage() {
       <SectionHeader
         index="FOLIO 02 // BIOGRAPHY & EDUCATION"
         title="About Me"
-        subtitle="Computer Science and Engineering undergraduate at Bangladesh University in Dhaka, building full-stack TypeScript web applications and relational database backends."
+        subtitle={`${PROFILE.academicRole} at ${PROFILE.university} in ${PROFILE.location}, building full-stack TypeScript web applications and relational database backends.`}
       />
 
       {/* Intro + Portrait */}
       <div className="grid gap-10 border-b border-stone pb-12 lg:grid-cols-12">
         <div className="space-y-5 text-base leading-relaxed text-ink-muted lg:col-span-8">
           <p className="text-lg leading-relaxed text-ink">
-            Hello, I&apos;m <strong className="font-semibold">Rajib Hossen</strong>,
-            an undergraduate Computer Science and Engineering student at{" "}
-            <strong className="font-semibold">Bangladesh University</strong> in{" "}
+            Hello, I&apos;m <strong className="font-semibold">{PROFILE.name}</strong>,
+            a {PROFILE.department} {PROFILE.academicStatus.toLowerCase()} student at{" "}
+            <strong className="font-semibold">{PROFILE.university}</strong> in{" "}
             {PROFILE.location}. I focus on full-stack web development using React,
             Next.js, TypeScript, Node.js, Express.js, and PostgreSQL.
           </p>
@@ -40,8 +47,15 @@ export default function AboutPage() {
             pages to understand how web layouts work. Seeing markup turn into
             usable interfaces pushed me to learn JavaScript, React component
             architecture, and client-side state management through hands-on
-            projects such as <Link href="/projects/hero-io" className="text-moss underline">Hero IO</Link> and{" "}
-            <Link href="/projects/frametech" className="text-moss underline">Frametech</Link>.
+            projects such as{" "}
+            <Link href="/projects/hero-io" className="text-moss underline">
+              Hero IO
+            </Link>{" "}
+            and{" "}
+            <Link href="/projects/frametech" className="text-moss underline">
+              Frametech
+            </Link>
+            .
           </p>
 
           <p>
@@ -112,7 +126,7 @@ export default function AboutPage() {
           <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
             <li>
               • Strengthening advanced TypeScript type modeling across shared
-              frontend/backend boundaries.
+              frontend and backend boundaries.
             </li>
             <li>
               • Practicing PostgreSQL schema optimization, query planning, and
@@ -120,88 +134,104 @@ export default function AboutPage() {
             </li>
             <li>
               • Writing repeatable integration test suites with Vitest and
-              Supertest and learning containerized workflows with Docker.
+              Supertest alongside full-stack deployment pipelines.
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Education & Experience */}
+      {/* Education & Independent Development / Direct Contact */}
       <div className="grid gap-8 py-12 lg:grid-cols-12">
         {/* Education */}
         <div className="space-y-4 lg:col-span-6">
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-moss">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
-            <span>01 // EDUCATION</span>
+            <span>01 {"//"} EDUCATION</span>
           </div>
           <div className="divide-y divide-stone border border-ink/25 bg-paper-alt">
             <div className="p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl font-semibold text-ink">
-                  Bangladesh University
+                  {PROFILE.university}
                 </h3>
-                <span className="border border-oxide/50 bg-linen/40 px-2 py-0.5 font-mono text-[11px] text-ink">
-                  {PROFILE.placeholders.bscDates}
+                <span className="border border-moss/40 bg-paper px-2.5 py-0.5 font-mono text-[11px] uppercase text-moss">
+                  {PROFILE.academicStatus}
                 </span>
               </div>
-              <p className="mt-1 text-sm font-medium text-ink">
-                Bachelor of Science in Computer Science and Engineering (CSE)
+              <p className="mt-2 text-sm font-medium text-ink">
+                Department of {PROFILE.department}
               </p>
-              <p className="mt-2 text-sm text-ink-muted">
-                Location: Dhaka, Bangladesh
-              </p>
-              <p className="mt-1 font-mono text-xs text-oxide-ink">
-                {PROFILE.placeholders.cgpa}
+              <p className="mt-1 text-sm text-ink-muted">
+                Location: {PROFILE.location}
               </p>
             </div>
 
-            <div className="p-6">
+            <div className="bg-paper p-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-oxide-ink">
-                PREVIOUS EDUCATION [EDITABLE PLACEHOLDER]
+                DIRECT CONTACT
               </p>
-              <p className="mt-1.5 text-sm font-medium text-ink">
-                {PROFILE.placeholders.previousEducation}
-              </p>
-              <p className="mt-1 text-xs text-ink-muted">
-                Replace with your verified HSC / SSC institution names, groups,
-                and completion years before final submission.
-              </p>
+              <div className="mt-3 space-y-2.5 text-sm">
+                <a
+                  href={PROFILE.emailHref}
+                  className="inline-flex items-center gap-2 font-mono text-xs text-ink hover:text-moss hover:underline"
+                >
+                  <Mail className="h-4 w-4 text-moss" aria-hidden="true" />
+                  <span>{PROFILE.email}</span>
+                </a>
+                <div className="flex flex-wrap gap-4 pt-1 font-mono text-xs">
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-ink hover:text-moss hover:underline"
+                  >
+                    <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-ink hover:text-moss hover:underline"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Project Engineering & Non-Technical Placeholder */}
+        {/* Independent Development */}
         <div className="space-y-4 lg:col-span-6">
           <div className="font-mono text-xs uppercase tracking-[0.14em] text-moss">
-            02 // ACADEMIC & INDEPENDENT DEVELOPMENT
+            02 {"//"} ACADEMIC & INDEPENDENT DEVELOPMENT
           </div>
-          <div className="divide-y divide-stone border border-ink/25 bg-paper">
-            <div className="p-6">
-              <h3 className="font-serif text-xl font-semibold text-ink">
-                Independent Full-Stack & Academic Projects
-              </h3>
-              <p className="mt-1 font-mono text-xs text-ink-muted">
-                Personal & Coursework Repositories · github.com/rajib-hossen-360
+          <div className="border border-ink/25 bg-paper p-6">
+            <h3 className="font-serif text-xl font-semibold text-ink">
+              Independent Full-Stack & Academic Projects
+            </h3>
+            <p className="mt-1 font-mono text-xs text-ink-muted">
+              Personal & Coursework Repositories · github.com/{PROFILE.githubHandle}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              My engineering experience is built through designing, implementing,
+              testing, and deploying full-stack and frontend systems—including{" "}
+              <strong className="font-medium text-ink">EventHive API</strong>,{" "}
+              <strong className="font-medium text-ink">
+                Student Management System
+              </strong>
+              , <strong className="font-medium text-ink">Frametech</strong>, and{" "}
+              <strong className="font-medium text-ink">Hero IO</strong>.
+            </p>
+            <div className="mt-5 border-t border-stone pt-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                CORE TECHNOLOGIES
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Currently an undergraduate without formal software company
-                employment. My practical experience comes from building,
-                testing, and deploying complete academic and personal systems—including{" "}
-                <strong className="font-medium text-ink">EventHive API</strong>,{" "}
-                <strong className="font-medium text-ink">
-                  Student Management System
-                </strong>
-                , <strong className="font-medium text-ink">Frametech</strong>,
-                and <strong className="font-medium text-ink">Hero IO</strong>.
-              </p>
-            </div>
-
-            <div className="bg-paper-alt p-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-oxide-ink">
-                TEACHING / NON-TECHNICAL EXPERIENCE [PLACEHOLDER]
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                {PROFILE.placeholders.teachingOrOtherExperience}
+              <p className="mt-1.5 text-sm leading-relaxed text-ink">
+                {PROFILE.coreTechnologies.join(" · ")}
               </p>
             </div>
           </div>

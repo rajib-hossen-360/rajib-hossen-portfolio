@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { PROFILE } from "@/lib/profile-data";
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { href: "/", label: "Index" },
   { href: "/about", label: "About" },
   { href: "/skills", label: "Skills" },
@@ -16,9 +17,17 @@ const NAV_ITEMS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  hasVideoResume?: boolean;
+}
+
+export function Navbar({ hasVideoResume = false }: NavbarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = hasVideoResume
+    ? BASE_NAV_ITEMS
+    : BASE_NAV_ITEMS.filter((item) => item.href !== "/video-resume");
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -30,8 +39,10 @@ export function Navbar() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top folio utility strip */}
         <div className="hidden sm:flex items-center justify-between border-b border-stone/70 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-          <span>FOLIO // RAJIB HOSSEN — ENGINEERING JOURNAL</span>
-          <span>DHAKA, BD · BANGLADESH UNIVERSITY (CSE)</span>
+          <span>FOLIO // {PROFILE.name.toUpperCase()} — ENGINEERING JOURNAL</span>
+          <span>
+            {PROFILE.location.toUpperCase()} · {PROFILE.university.toUpperCase()} (CSE)
+          </span>
         </div>
 
         {/* Main navigation row */}
@@ -41,10 +52,10 @@ export function Navbar() {
             className="group flex items-baseline gap-2.5 text-ink no-underline"
           >
             <span className="inline-flex h-7 w-7 items-center justify-center border border-ink bg-moss font-mono text-xs font-medium text-paper transition-colors group-hover:bg-oxide">
-              RH
+              {PROFILE.initials}
             </span>
             <span className="font-serif text-xl font-semibold tracking-tight">
-              Rajib Hossen
+              {PROFILE.name}
             </span>
           </Link>
 
@@ -52,7 +63,7 @@ export function Navbar() {
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-1"
           >
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
@@ -103,7 +114,7 @@ export function Navbar() {
         >
           <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {NAV_ITEMS.map((item, idx) => {
+              {navItems.map((item, idx) => {
                 const active = isActive(item.href);
                 return (
                   <li key={item.href}>

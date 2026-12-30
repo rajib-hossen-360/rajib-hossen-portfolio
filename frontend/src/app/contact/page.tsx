@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, FolderGit2, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, FolderGit2, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionHeader } from "@/components/SectionHeader";
 import { PROFILE } from "@/lib/profile-data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Send a direct message to Rajib Hossen via the PostgreSQL-backed contact API or reach out through verified GitHub and LinkedIn profiles.",
+  description: `Send a direct message to ${PROFILE.name} via the PostgreSQL-backed contact API or email ${PROFILE.email}.`,
 };
 
 export default function ContactPage() {
@@ -27,7 +26,7 @@ export default function ContactPage() {
         <aside className="space-y-6 lg:col-span-5">
           <div className="border border-ink/25 bg-paper-alt p-6">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-oxide-ink">
-              DIRECT CHANNELS & PLACEHOLDERS
+              DIRECT CHANNELS
             </p>
             <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">
               Where to Reach Me
@@ -46,26 +45,19 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 border-b border-stone pb-4">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-oxide-ink" aria-hidden="true" />
-                <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-oxide-ink">
-                    Public Email [Placeholder]
-                  </dt>
-                  <dd className="mt-0.5 font-mono text-xs text-ink">
-                    {PROFILE.placeholders.email}
-                  </dd>
-                </div>
-              </div>
-
               <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-oxide-ink" aria-hidden="true" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-oxide-ink">
-                    Phone Number [Placeholder]
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                    Email
                   </dt>
                   <dd className="mt-0.5 font-mono text-xs text-ink">
-                    {PROFILE.placeholders.phone}
+                    <a
+                      href={PROFILE.emailHref}
+                      className="break-all text-moss underline hover:text-ink"
+                    >
+                      {PROFILE.email}
+                    </a>
                   </dd>
                 </div>
               </div>
@@ -85,7 +77,7 @@ export default function ContactPage() {
               >
                 <span className="inline-flex items-center gap-2">
                   <FolderGit2 className="h-4 w-4 text-moss" aria-hidden="true" />
-                  <span>GitHub (@rajib-hossen-360)</span>
+                  <span>GitHub (@{PROFILE.githubHandle})</span>
                 </span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -96,7 +88,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between border border-stone bg-paper-alt px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
               >
-                <span>LinkedIn (linkedin.com/in/rajib-hossen)</span>
+                <span>LinkedIn (www.linkedin.com/in/{PROFILE.linkedinHandle})</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

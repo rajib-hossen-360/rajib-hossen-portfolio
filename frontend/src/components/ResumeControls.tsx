@@ -40,28 +40,16 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
             </a>
           </>
         ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-2 border border-ink bg-paper px-4 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition-colors hover:bg-linen/50 ${
-                compact ? "py-2" : ""
-              }`}
-            >
-              <Eye className="h-4 w-4" aria-hidden="true" />
-              <span>View Resume</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-2 border border-ink/30 bg-paper-alt px-4 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition-colors hover:border-ink ${
-                compact ? "py-2" : ""
-              }`}
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Resume (Draft)</span>
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className={`inline-flex items-center gap-2 border border-ink bg-paper px-4 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition-colors hover:bg-linen/50 ${
+              compact ? "py-2" : ""
+            }`}
+          >
+            <Eye className="h-4 w-4" aria-hidden="true" />
+            <span>Profile Summary</span>
+          </button>
         )}
       </div>
 
@@ -70,7 +58,7 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
           className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="resume-placeholder-title"
+          aria-labelledby="profile-summary-title"
           onClick={() => setModalOpen(false)}
         >
           <div
@@ -80,43 +68,29 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
             <div className="flex items-start justify-between gap-4 border-b border-stone pb-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-oxide-ink">
-                  RESUME PLACEHOLDER PREVIEW
+                  VERIFIED DEVELOPER SUMMARY
                 </p>
                 <h3
-                  id="resume-placeholder-title"
+                  id="profile-summary-title"
                   className="mt-1 font-serif text-2xl font-semibold text-ink"
                 >
-                  {PROFILE.name} — Curriculum Vitae Draft
+                  {PROFILE.name} — {PROFILE.role}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                aria-label="Close resume preview"
+                aria-label="Close profile summary"
                 className="border border-stone p-2 text-ink hover:border-ink hover:bg-paper-alt"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-5 border border-oxide bg-linen/35 p-4 text-sm text-ink">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-oxide-ink">
-                PDF FILE NOT YET PLACED
-              </p>
-              <p className="mt-1 leading-relaxed">
-                To enable direct PDF viewing and file download without broken
-                links, place your exported resume PDF at{" "}
-                <code className="bg-paper px-1.5 py-0.5 font-mono text-xs">
-                  {PROFILE.placeholders.resumePdfPath}
-                </code>
-                . Meanwhile, you can inspect or print this verified summary.
-              </p>
-            </div>
-
             <div className="mt-6 space-y-5 text-sm leading-relaxed text-ink">
               <section className="border-b border-stone pb-4">
                 <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-moss">
-                  01 // PROFILE
+                  01 // PROFILE & CONTACT
                 </h4>
                 <p className="mt-2 font-semibold">
                   {PROFILE.name} — {PROFILE.role}
@@ -124,11 +98,34 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
                 <p className="text-ink-muted">
                   {PROFILE.academicRole}, {PROFILE.university} · {PROFILE.location}
                 </p>
-                <p className="mt-1 font-mono text-xs text-ink-muted">
-                  Email: {PROFILE.placeholders.email} · Phone: {PROFILE.placeholders.phone}
+                <p className="mt-1.5 font-mono text-xs text-ink-muted">
+                  Email:{" "}
+                  <a
+                    href={PROFILE.emailHref}
+                    className="text-moss underline hover:text-ink"
+                  >
+                    {PROFILE.email}
+                  </a>
                 </p>
                 <p className="mt-1 font-mono text-xs text-ink-muted">
-                  GitHub: github.com/rajib-hossen-360 · LinkedIn: linkedin.com/in/rajib-hossen
+                  GitHub:{" "}
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-ink"
+                  >
+                    github.com/{PROFILE.githubHandle}
+                  </a>{" "}
+                  · LinkedIn:{" "}
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-ink"
+                  >
+                    www.linkedin.com/in/{PROFILE.linkedinHandle}
+                  </a>
                 </p>
               </section>
 
@@ -143,11 +140,10 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
                 <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-moss">
                   03 // EDUCATION
                 </h4>
-                <p className="mt-2 font-medium">
-                  B.Sc. in Computer Science and Engineering — Bangladesh University
-                </p>
-                <p className="font-mono text-xs text-ink-muted">
-                  {PROFILE.placeholders.bscDates} · {PROFILE.placeholders.cgpa}
+                <p className="mt-2 font-medium">{PROFILE.university}</p>
+                <p className="text-ink-muted">
+                  Department of {PROFILE.department} ({PROFILE.academicStatus}) ·{" "}
+                  {PROFILE.location}
                 </p>
               </section>
 
@@ -157,20 +153,24 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
                 </h4>
                 <ul className="mt-2 space-y-2 text-ink-muted">
                   <li>
-                    <strong className="text-ink">EventHive API:</strong> Express 5, TypeScript,
-                    PostgreSQL (pg Pool), JWT RBAC, transactional seat booking.
+                    <strong className="text-ink">EventHive API:</strong> Express 5,
+                    TypeScript, PostgreSQL (pg Pool), JWT RBAC, transactional seat
+                    booking.
                   </li>
                   <li>
-                    <strong className="text-ink">Student Management System:</strong> Multi-tenant
-                    Next.js 15 + Express + Prisma 7 + Neon PostgreSQL system with 6 portals.
+                    <strong className="text-ink">Student Management System:</strong>{" "}
+                    Multi-tenant Next.js 15 + Express + Prisma 7 + Neon PostgreSQL
+                    system with 6 role-based portals.
                   </li>
                   <li>
-                    <strong className="text-ink">Frametech:</strong> Next.js, TypeScript, Tailwind CSS
-                    electronics storefront with PC Builder & AC BTU Calculator.
+                    <strong className="text-ink">Frametech:</strong> Next.js,
+                    TypeScript, Tailwind CSS electronics storefront with PC Builder
+                    and AC BTU Calculator.
                   </li>
                   <li>
-                    <strong className="text-ink">Hero IO:</strong> React, Vite, Recharts &
-                    localStorage app discovery and analytics platform.
+                    <strong className="text-ink">Hero IO:</strong> React, Vite,
+                    Recharts, and localStorage app discovery and analytics
+                    platform.
                   </li>
                 </ul>
               </section>
@@ -179,7 +179,7 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone pt-4">
               <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
                 <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>Target file: public/resume/Rajib-Hossen-Resume.pdf</span>
+                <span>Verified portfolio summary</span>
               </div>
               <button
                 type="button"
@@ -187,7 +187,7 @@ export function ResumeControls({ hasPdf, compact = false }: ResumeControlsProps)
                 className="inline-flex items-center gap-2 border border-moss bg-moss px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] text-paper hover:bg-moss-dark"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Print / Save as PDF</span>
+                <span>Print Summary</span>
               </button>
             </div>
           </div>

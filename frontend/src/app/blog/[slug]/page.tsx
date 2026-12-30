@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { getBlogBySlug } from "@/lib/api";
+import { PROFILE } from "@/lib/profile-data";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export async function generateMetadata({
     description: post.excerpt,
     openGraph: {
       type: "article",
-      title: `${post.title} | Rajib Hossen`,
+      title: `${post.title} | ${PROFILE.name}`,
       description: post.excerpt,
       publishedTime: post.publishedAt,
     },
@@ -65,7 +66,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const paragraphs = post.content
     .split(/\n\n+/)
     .map((p) => p.trim())
-    .filter(Boolean);
+    .filter((p) => Boolean(p) && !/^\[Placeholder:/i.test(p));
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -98,7 +99,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             })}
           </time>
           <span>·</span>
-          <span>By Rajib Hossen</span>
+          <span>By {PROFILE.name}</span>
         </div>
 
         <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
@@ -131,28 +132,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </div>
 
       <div className="mx-auto max-w-[68ch] space-y-6 text-base leading-[1.8] text-ink">
-        {paragraphs.map((paragraph, idx) => {
-          const isPlaceholder = paragraph.startsWith("[Placeholder:");
-          if (isPlaceholder) {
-            return (
-              <aside
-                key={idx}
-                className="border border-oxide bg-linen/35 p-4 font-mono text-xs leading-relaxed text-ink"
-              >
-                <span className="mb-1 block font-medium uppercase tracking-[0.12em] text-oxide-ink">
-                  AUTHOR EDITABLE PLACEHOLDER
-                </span>
-                {paragraph}
-              </aside>
-            );
-          }
-
-          return (
-            <p key={idx} className="text-ink/90">
-              {paragraph}
-            </p>
-          );
-        })}
+        {paragraphs.map((paragraph, idx) => (
+          <p key={idx} className="text-ink/90">
+            {paragraph}
+          </p>
+        ))}
       </div>
 
       <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-stone pt-6">

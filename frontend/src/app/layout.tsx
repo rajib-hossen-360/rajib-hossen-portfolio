@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { DM_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { getLocalAssetStatus } from "@/lib/assets";
+import { PROFILE } from "@/lib/profile-data";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -28,19 +30,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rajib Hossen | Full-Stack Developer & CSE Undergraduate",
-    template: "%s | Rajib Hossen",
+    default: `${PROFILE.name} | ${PROFILE.role} & CSE Undergraduate`,
+    template: `%s | ${PROFILE.name}`,
   },
-  description:
-    "Full-stack developer portfolio of Rajib Hossen (Bangladesh University, Dhaka). Projects in React, Next.js, TypeScript, Node.js, Express, Prisma, and PostgreSQL.",
+  description: `${PROFILE.professionalSummary}. Portfolio of ${PROFILE.name} (${PROFILE.university}, ${PROFILE.location}).`,
+  authors: [{ name: PROFILE.name, url: PROFILE.linkedinUrl }],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Rajib Hossen — Engineering Journal",
-    title: "Rajib Hossen | Full-Stack Developer & CSE Undergraduate",
-    description:
-      "Multi-page full-stack portfolio featuring EventHive API, Student Management System, Frametech, Hero IO, and Engineering Notes.",
+    siteName: `${PROFILE.name} — Engineering Journal`,
+    title: `${PROFILE.name} | ${PROFILE.role} & CSE Undergraduate`,
+    description: `${PROFILE.professionalSummary}. Multi-page full-stack portfolio featuring EventHive API, Student Management System, Frametech, Hero IO, and Engineering Notes.`,
   },
 };
 
@@ -49,6 +50,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const assets = getLocalAssetStatus();
+
   return (
     <html
       lang="en"
@@ -61,11 +64,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Navbar />
+        <Navbar hasVideoResume={assets.hasVideoResume} />
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer hasVideoResume={assets.hasVideoResume} />
       </body>
     </html>
   );

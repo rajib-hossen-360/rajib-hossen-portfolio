@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getBlogs, getProjects } from "@/lib/api";
+import { getLocalAssetStatus } from "@/lib/assets";
 
 export const dynamic = "force-dynamic";
 
@@ -7,17 +8,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ).replace(/\/+$/, "");
+  const assets = getLocalAssetStatus();
 
-  const staticRoutes = [
+  const staticPaths = [
     "",
     "/about",
     "/skills",
     "/projects",
     "/blog",
     "/engineering-notes",
-    "/video-resume",
+    ...(assets.hasVideoResume ? ["/video-resume"] : []),
     "/contact",
-  ].map((route) => ({
+  ];
+
+  const staticRoutes = staticPaths.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: new Date(),
   }));

@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   BookOpen,
   FolderGit2,
+  Mail,
   NotebookPen,
   Video,
 } from "lucide-react";
@@ -39,7 +40,7 @@ export default async function HomePage() {
           <div className="space-y-6 lg:col-span-8">
             <div className="inline-flex flex-wrap items-center gap-2 border border-stone bg-paper-alt px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ink">
               <span className="h-2 w-2 bg-moss" aria-hidden="true" />
-              <span>INDEX // FULL-STACK DEVELOPER PORTFOLIO</span>
+              <span>INDEX {"//"} FULL-STACK DEVELOPER PORTFOLIO</span>
             </div>
 
             <div className="space-y-3">
@@ -77,7 +78,7 @@ export default async function HomePage() {
               <ResumeControls hasPdf={assets.hasResumePdf} />
             </div>
 
-            {/* External Profiles + Core Stack Strip */}
+            {/* External Profiles & Direct Email Strip */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-stone pt-5 text-sm">
               <a
                 href={PROFILE.githubUrl}
@@ -86,7 +87,7 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink hover:text-moss hover:underline"
               >
                 <FolderGit2 className="h-4 w-4" aria-hidden="true" />
-                <span>GitHub / rajib-hossen-360</span>
+                <span>GitHub / {PROFILE.githubHandle}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
@@ -96,21 +97,31 @@ export default async function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink hover:text-moss hover:underline"
               >
-                <span>LinkedIn / rajib-hossen</span>
+                <span>LinkedIn / {PROFILE.linkedinHandle}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
-              <Link
-                href="/video-resume"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-moss hover:text-oxide-ink hover:underline"
+              <a
+                href={PROFILE.emailHref}
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-ink hover:text-moss hover:underline"
               >
-                <Video className="h-4 w-4" aria-hidden="true" />
-                <span>Video Resume</span>
-              </Link>
+                <Mail className="h-4 w-4 text-moss" aria-hidden="true" />
+                <span>{PROFILE.email}</span>
+              </a>
+
+              {assets.hasVideoResume && (
+                <Link
+                  href="/video-resume"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-moss hover:text-oxide-ink hover:underline"
+                >
+                  <Video className="h-4 w-4" aria-hidden="true" />
+                  <span>Video Resume</span>
+                </Link>
+              )}
             </div>
           </div>
 
-          {/* Right Column: Portrait Placeholder */}
+          {/* Right Column: Portrait */}
           <div className="mx-auto w-full max-w-xs lg:col-span-4 lg:max-w-none">
             <PortraitSlot hasPhoto={assets.hasProfilePhoto} />
           </div>
@@ -143,8 +154,7 @@ export default async function HomePage() {
           </div>
         ) : featuredProjects.length === 0 ? (
           <div className="border border-stone bg-paper-alt p-8 text-sm text-ink-muted">
-            No featured projects found in the database yet. Run the Prisma seed
-            script to load verified project records.
+            No featured projects found in the database yet.
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
@@ -164,7 +174,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between border border-ink/25 bg-paper-alt p-6 sm:p-8 lg:col-span-5">
             <div className="space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-oxide-ink">
-                SEC. 02 // BACKGROUND
+                SEC. 02 {"//"} BACKGROUND
               </p>
               <h2 className="font-serif text-3xl font-semibold tracking-tight text-ink">
                 From Browser UI Toward Full-Stack Systems
@@ -172,7 +182,8 @@ export default async function HomePage() {
               <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
                 I began with static HTML and CSS layouts, moved into interactive
                 React and Next.js interfaces, and expanded into backend APIs and
-                PostgreSQL database engineering during my CSE studies at{" "}
+                PostgreSQL database engineering during my{" "}
+                {PROFILE.department} undergraduate studies at{" "}
                 <strong className="font-medium text-ink">
                   {PROFILE.university}
                 </strong>
@@ -202,7 +213,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-oxide-ink">
-                    SEC. 03 // CORE CAPABILITIES
+                    SEC. 03 {"//"} CORE CAPABILITIES
                   </p>
                   <h2 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">
                     Technical Stack Matrix
@@ -345,14 +356,20 @@ export default async function HomePage() {
         <div className="flex flex-col gap-6 border border-ink bg-moss p-8 text-paper sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-2xl space-y-2">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-linen">
-              SEC. 05 // CONTACT & COLLABORATION
+              SEC. 05 {"//"} CONTACT & COLLABORATION
             </p>
             <h2 className="font-serif text-3xl font-semibold tracking-tight">
               Interested in collaborating or discussing a project?
             </h2>
             <p className="text-sm leading-relaxed text-paper/90 sm:text-base">
-              Send a message through the PostgreSQL-backed contact form or
-              connect directly on GitHub and LinkedIn.
+              Send a message through the PostgreSQL-backed contact form or email{" "}
+              <a
+                href={PROFILE.emailHref}
+                className="underline decoration-linen underline-offset-4 hover:text-linen"
+              >
+                {PROFILE.email}
+              </a>{" "}
+              directly.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

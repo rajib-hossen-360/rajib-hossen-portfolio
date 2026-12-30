@@ -8,8 +8,11 @@ import { PROFILE } from "@/lib/profile-data";
 
 export const metadata: Metadata = {
   title: "Video Resume",
-  description:
-    "Video resume presentation and recording guide for Rajib Hossen, CSE undergraduate and full-stack developer.",
+  description: `Video introduction for ${PROFILE.name}, ${PROFILE.academicRole} at ${PROFILE.university}.`,
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function VideoResumePage() {
@@ -20,84 +23,60 @@ export default function VideoResumePage() {
       <SectionHeader
         index="FOLIO 07 // VIDEO PRESENTATION"
         title="Video Resume"
-        subtitle="A dedicated responsive slot ready for my recorded video introduction. Place the local MP4 file inside public/video/ to activate playback automatically."
+        subtitle={
+          assets.hasVideoResume
+            ? `Recorded introduction by ${PROFILE.name}, ${PROFILE.academicRole} at ${PROFILE.university}.`
+            : `Video introduction section for ${PROFILE.name}.`
+        }
       />
 
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <VideoResumePlayer hasVideo={assets.hasVideoResume} />
-        </div>
-
-        <aside className="space-y-6 lg:col-span-4">
-          <div className="border border-ink/25 bg-paper-alt p-6">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-oxide-ink">
-              PLACEMENT INSTRUCTIONS
-            </p>
-            <h2 className="mt-2 font-serif text-xl font-semibold text-ink">
-              Adding Your Final Video
-            </h2>
-            <ol className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-muted">
-              <li>
-                1. Export your recorded video as{" "}
-                <code className="bg-paper px-1 font-mono text-xs text-ink">
-                  rajib-video-resume.mp4
-                </code>
-                .
-              </li>
-              <li>
-                2. Save it inside{" "}
-                <code className="bg-paper px-1 font-mono text-xs text-ink">
-                  {PROFILE.placeholders.videoResumePath}
-                </code>
-                .
-              </li>
-              <li>
-                3. Optionally replace{" "}
-                <code className="bg-paper px-1 font-mono text-xs text-ink">
-                  {PROFILE.placeholders.videoPosterPath}
-                </code>{" "}
-                with a thumbnail frame.
-              </li>
-            </ol>
+      {assets.hasVideoResume ? (
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <VideoResumePlayer hasVideo={true} />
           </div>
 
-          <div className="border border-ink/25 bg-paper p-6">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-moss">
-              SUGGESTED TALKING POINTS
-            </p>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-muted">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
-                <span>
-                  Introduce yourself: Rajib Hossen, CSE undergraduate at Bangladesh University in Dhaka.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
-                <span>
-                  Highlight full-stack stack: React, Next.js, TypeScript, Express, Prisma, and PostgreSQL.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
-                <span>
-                  Briefly walk through EventHive API (transactional booking) and Student Management System (6-role RBAC).
-                </span>
-              </li>
-            </ul>
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="border border-ink/25 bg-paper p-6">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-moss">
+                TOPICS COVERED
+              </p>
+              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-muted">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
+                  <span>
+                    {PROFILE.name}, {PROFILE.academicRole} at {PROFILE.university} in {PROFILE.location}.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
+                  <span>
+                    Full-stack toolkit: {PROFILE.coreTechnologies.slice(0, 7).join(", ")}.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
+                  <span>
+                    Overview of EventHive API and Student Management System.
+                  </span>
+                </li>
+              </ul>
 
-            <div className="mt-5 border-t border-stone pt-4">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-moss hover:underline"
-              >
-                <span>Review Project Details</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              <div className="mt-5 border-t border-stone pt-4">
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-moss hover:underline"
+                >
+                  <span>Review Project Details</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-          </div>
-        </aside>
-      </div>
+          </aside>
+        </div>
+      ) : (
+        <VideoResumePlayer hasVideo={false} />
+      )}
     </div>
   );
 }
