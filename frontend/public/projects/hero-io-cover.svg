@@ -1,0 +1,37 @@
+<svg width="800" height="480" viewBox="0 0 800 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="480" fill="#F1EFE6"/>
+  <rect x="24" y="24" width="752" height="432" stroke="#C9C7B9" stroke-width="1.5"/>
+  <line x1="24" y1="76" x2="776" y2="76" stroke="#C9C7B9" stroke-width="1.5"/>
+  <text x="44" y="56" fill="#202923" font-family="monospace" font-size="13" letter-spacing="2">PRJ-04 // HERO IO MARKETPLACE</text>
+  <rect x="626" y="39" width="130" height="22" fill="#315B4E"/>
+  <text x="691" y="54" text-anchor="middle" fill="#F1EFE6" font-family="monospace" font-size="11">REACT + VITE</text>
+
+  <!-- Left: Route & Storage Architecture -->
+  <rect x="48" y="104" width="324" height="324" fill="#EAE7DB" stroke="#202923" stroke-width="1.5"/>
+  <text x="68" y="134" fill="#9E4726" font-family="monospace" font-size="11">CLIENT ROUTES &amp; PERSISTENCE</text>
+  <line x1="48" y1="150" x2="372" y2="150" stroke="#C9C7B9"/>
+  <text x="68" y="184" fill="#202923" font-family="monospace" font-size="12">/              Home &amp; Trending Grid</text>
+  <text x="68" y="218" fill="#202923" font-family="monospace" font-size="12">/apps          Live Search &amp; Sort</text>
+  <text x="68" y="252" fill="#202923" font-family="monospace" font-size="12">/apps/:id      Specs + Recharts</text>
+  <text x="68" y="286" fill="#202923" font-family="monospace" font-size="12">/installation  localStorage Manager</text>
+  <text x="68" y="320" fill="#202923" font-family="monospace" font-size="12">*              Custom 404 Fallback</text>
+  <rect x="68" y="352" width="284" height="52" fill="#315B4E"/>
+  <text x="210" y="376" text-anchor="middle" fill="#F1EFE6" font-family="monospace" font-size="11">useDocumentTitle + React Toastify</text>
+  <text x="210" y="394" text-anchor="middle" fill="#D8C99B" font-family="monospace" font-size="10">Synchronized via localStorage.js</text>
+
+  <!-- Right: Recharts Bar Diagram Illustration -->
+  <rect x="396" y="104" width="356" height="324" fill="#F1EFE6" stroke="#202923" stroke-width="1.5"/>
+  <text x="418" y="134" fill="#315B4E" font-family="monospace" font-size="11">RATING DISTRIBUTION CHART (RECHARTS)</text>
+  <line x1="418" y1="150" x2="730" y2="150" stroke="#C9C7B9"/>
+  <text x="418" y="196" fill="#202923" font-family="monospace" font-size="11">5★</text>
+  <rect x="454" y="182" width="240" height="20" fill="#315B4E"/>
+  <text x="418" y="238" fill="#202923" font-family="monospace" font-size="11">4★</text>
+  <rect x="454" y="224" width="175" height="20" fill="#315B4E" fill-opacity="0.82"/>
+  <text x="418" y="280" fill="#202923" font-family="monospace" font-size="11">3★</text>
+  <rect x="454" y="266" width="94" height="20" fill="#D8C99B"/>
+  <text x="418" y="322" fill="#202923" font-family="monospace" font-size="11">2★</text>
+  <rect x="454" y="308" width="46" height="20" fill="#D06B45" fill-opacity="0.75"/>
+  <text x="418" y="364" fill="#202923" font-family="monospace" font-size="11">1★</text>
+  <rect x="454" y="350" width="26" height="20" fill="#D06B45"/>
+  <text x="418" y="406" fill="#9E4726" font-family="monospace" font-size="11">ARCHITECTURAL PREVIEW // TAILWIND CSS V4</text>
+</svg>

@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+next-env.d.ts
+*.tsbuildinfo

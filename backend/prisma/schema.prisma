@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id                 String            @id @default(cuid())
+  indexCode          String            @unique
+  title              String
+  slug               String            @unique
+  category           String
+  role               String
+  shortDescription   String
+  fullDescription    String
+  problemStatement   String
+  contribution       String
+  thumbnail          String
+  technologies       String[]
+  features           String[]
+  technicalDecisions String[]
+  challenges         String[]
+  futureImprovements String[]
+  liveUrl            String?
+  githubUrl          String?
+  featured           Boolean           @default(false)
+  sortOrder          Int               @default(0)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  engineeringNotes   EngineeringNote[]
+
+  @@index([featured, sortOrder])
+  @@map("projects")
+}
+
+model BlogPost {
+  id          String          @id @default(cuid())
+  issueCode   String          @unique
+  title       String
+  slug        String          @unique
+  excerpt     String
+  content     String
+  coverImage  String
+  readingTime Int
+  published   Boolean         @default(true)
+  publishedAt DateTime        @default(now())
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  topics      BlogPostTopic[]
+
+  @@index([published, publishedAt(sort: Desc)])
+  @@map("blog_posts")
+}
+
+model Topic {
+  id        String          @id @default(cuid())
+  name      String          @unique
+  slug      String          @unique
+  posts     BlogPostTopic[]
+  createdAt DateTime        @default(now())
+
+  @@map("topics")
+}
+
+model BlogPostTopic {
+  blogPostId String
+  topicId    String
+  blogPost   BlogPost @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+  topic      Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([blogPostId, topicId])
+  @@map("blog_post_topics")
+}
+
+model EngineeringNote {
+  id          String   @id @default(cuid())
+  issueNumber String   @unique
+  title       String
+  slug        String   @unique
+  category    String
+  summary     String
+  lesson      String
+  contextNote String
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  projectId   String?
+  project     Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+  @@index([projectId])
+  @@map("engineering_notes")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@map("contact_messages")
+}

@@ -1,0 +1,12 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#202923"/>
+  <rect x="36" y="36" width="1208" height="648" stroke="#C9C7B9" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="36" y1="108" x2="1244" y2="108" stroke="#C9C7B9" stroke-opacity="0.35"/>
+  <text x="68" y="80" fill="#D8C99B" font-family="monospace" font-size="16" letter-spacing="3">VIDEO RESUME // PLACEHOLDER POSTER FRAME (16:9)</text>
+  <text x="1212" y="80" text-anchor="end" fill="#D06B45" font-family="monospace" font-size="16">RAJIB HOSSEN · DHAKA</text>
+  <circle cx="640" cy="340" r="64" stroke="#D8C99B" stroke-width="2" fill="#315B4E" fill-opacity="0.65"/>
+  <polygon points="624,312 624,368 672,340" fill="#F1EFE6"/>
+  <text x="640" y="454" text-anchor="middle" fill="#F1EFE6" font-family="serif" font-size="38">Rajib Hossen — Full-Stack Developer Introduction</text>
+  <text x="640" y="498" text-anchor="middle" fill="#C9C7B9" font-family="monospace" font-size="16">Place recorded video at: frontend/public/video/rajib-video-resume.mp4</text>
+  <text x="640" y="530" text-anchor="middle" fill="#D8C99B" font-family="monospace" font-size="14">Replace this poster image at: frontend/public/video/video-resume-poster.svg (or .jpg)</text>
+</svg>
